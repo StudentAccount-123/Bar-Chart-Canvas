@@ -72,6 +72,29 @@ Known Issues:
          var grid_width = 10;
          var grid_thickness = 2;
          
+         // variables used to make the allergy bar
+         var allergy_x = 130;
+         var allergy_ceiling = ground - allergy_count * grid_spacing;
+         var bar_width = 50;
+         var allergy_height = allergy_count * grid_spacing;
+
+
+         // creating the allergy bar
+         context.fillStyle = "blue";
+         context.fillRect(allergy_x, allergy_ceiling, bar_width, allergy_height);
+
+         // variables used to make the cold bar
+         var cold_x = 235;
+         var cold_ceiling = ground - cold_count * grid_spacing;
+         var cold_height = cold_count * grid_spacing;
+
+
+         // creating the cold bar
+         context.fillStyle = "red";
+         context.fillRect(cold_x, cold_ceiling, bar_width, cold_height);
+
+
+
          // drawing the grid marks
          context.fillStyle = "black";
          context.fillRect(grid_x, ground - 1*grid_spacing, grid_width, grid_thickness);
