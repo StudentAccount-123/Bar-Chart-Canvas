@@ -58,10 +58,67 @@ Known Issues:
 			initialText.innerHTML = "Probability it is allergies = " + allergy_percent + "% <br> Probability it is a cold = " + cold_percent + "%" 
 		}
 
+      function drawChart(){
+         var allergy_count = 2;
+         var cold_count = 4;
+         var canvas = document.getElementById("myCanvas");
+         var context = canvas.getContext("2d");
+
+         // variables used to make grid marks on the y axis
+         var ground = 310;
+         var h_max = 250
+         var grid_spacing = h_max/(allergy_count + cold_count);
+         var grid_x = 75;
+         var grid_width = 10;
+         var grid_thickness = 2;
+         
+         // drawing the grid marks
+         context.fillStyle = "black";
+         context.fillRect(grid_x, ground - 1*grid_spacing, grid_width, grid_thickness);
+         context.fillRect(grid_x, ground - 2*grid_spacing, grid_width, grid_thickness);
+         context.fillRect(grid_x, ground - 3*grid_spacing, grid_width, grid_thickness);
+         context.fillRect(grid_x, ground - 4*grid_spacing, grid_width, grid_thickness);
+         context.fillRect(grid_x, ground - 5*grid_spacing, grid_width, grid_thickness);
+         context.fillRect(grid_x, ground - 6*grid_spacing, grid_width, grid_thickness);
+
+
+
+      // drawing the x and y axes
+         context.beginPath();
+         context.moveTo(80, 50);
+         context.lineTo(80, 310);
+         context.lineTo(330, 310);
+         context.stroke();
+
+      // labeling the x axis
+         context.font = "13px Arial";
+         context.fillStyle = "black";
+         context.fillText("Allergies", 130, 330);
+         context.fillText("Cold", 247, 330);
+
+      // vertical y-axis label (rotated)
+         context.save(); // save current state
+         context.translate(20, canvas.height/2); // move origin to left-center
+         context.rotate(-Math.PI/2); // rotate counter-clockwise 90°
+         context.font = "14px Arial";
+         context.fillStyle = "black";
+         context.textAlign = "center";
+         context.fillText("Probability (%)", 0, 0); // draws centered vertically
+         context.restore(); // restore state
+
+
+
+
+
+      }
 
          window.addEventListener('load', function() {
             changeText();
+            drawChart();
          });
+
+
+
   </script>
 
 
@@ -183,6 +240,9 @@ Known Issues:
 	<div id="content" class="w3-container">
 		<p id="results">Press on the button below to see your results!</p>
 		<a onclick="changeText()" class="w3-btn w3-grey w3-round"> Click here for results! </a>
+      <br>
+      <br>
+      <canvas id="myCanvas" width=360 height=360 style="border:1px solid #d3d3d3;"></canvas>
 	</div>
 </div>	
 
